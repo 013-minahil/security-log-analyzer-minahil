@@ -1,9 +1,11 @@
+
 from collections import Counter, defaultdict
 
 
 def detect_rules(logs):
     alerts = []
     failed_attempts = defaultdict(int)
+    failed_evidence = defaultdict(list)
     event_counts = Counter()
     r1_reported = set()
     r2_reported = set()
@@ -17,6 +19,7 @@ def detect_rules(logs):
 
         if status == "failed":
             failed_attempts[username] += 1
+            failed_evidence[username].append(dict(log))
 
             # R1: Repeated failed logins
             if failed_attempts[username] >= 3 and username not in r1_reported:
@@ -24,7 +27,8 @@ def detect_rules(logs):
                     "rule": "R1",
                     "severity": "high",
                     "username": username,
-                    "description": "Three or more failed login attempts detected"
+                    "description": "Three or more failed login attempts detected",
+                    "evidence": str(failed_evidence[username])
                 })
                 r1_reported.add(username)
 
@@ -35,7 +39,11 @@ def detect_rules(logs):
                     "rule": "R2",
                     "severity": "critical",
                     "username": username,
-                    "description": "Successful login after repeated failures"
+                    "description": "Successful login after repeated failures",
+                    "evidence": str({
+                        "previous_failed_attempts": failed_evidence[username],
+                        "successful_event": dict(log)
+                    })
                 })
                 r2_reported.add(username)
 
@@ -45,17 +53,24 @@ def detect_rules(logs):
                 "rule": "R3",
                 "severity": "high",
                 "username": username,
-                "description": "Privileged account change detected"
+                "description": "Privileged account change detected",
+                "evidence": str(log)
             })
 
     # R4: Unusual event volume
     for username, count in event_counts.items():
         if count >= 5:
+            user_events = [
+                dict(log) for log in logs
+                if log.get("username", "unknown") == username
+            ]
+
             alerts.append({
                 "rule": "R4",
                 "severity": "medium",
                 "username": username,
-                "description": f"Unusual event volume: {count} events"
+                "description": f"Unusual event volume: {count} events",
+                "evidence": str(user_events)
             })
 
     return alerts
