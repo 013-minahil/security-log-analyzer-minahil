@@ -86,8 +86,7 @@ A Python-based security monitoring system that analyzes security logs, identifie
 
 \## Testing Status
 
-All 13 automated tests passed successfully (4 parser, 3 normalizer, 5 detection rules, and 1 integration test).
-
+All 14 automated tests passed successfully (4 parser, 3 normalizer, 6 detection rules, and 1 integration test).
 
 \## Contributors
 
