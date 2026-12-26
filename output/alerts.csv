@@ -1,5 +1,5 @@
 rule,severity,username,description,timestamp
-R1,high,admin,Three or more failed login attempts detected,2026-12-26T13:13:27.448427
-R2,critical,admin,Successful login after repeated failures,2026-12-26T13:13:27.448454
-R3,high,admin,Privileged account change detected,2026-12-26T13:13:27.448456
-R4,medium,admin,Unusual event volume: 5 events,2026-12-26T13:13:27.448457
+R1,high,admin,Three or more failed login attempts detected,2026-12-26T13:51:07.365044
+R2,critical,admin,Successful login after repeated failures,2026-12-26T13:51:07.365067
+R3,high,admin,Privileged account change detected,2026-12-26T13:51:07.365069
+R4,medium,admin,Unusual event volume: 5 events,2026-12-26T13:51:07.365070

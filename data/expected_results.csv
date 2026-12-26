@@ -1,0 +1,6 @@
+scenario,expected_rule,expected_severity,expected_username,expected_result
+Repeated failed logins,R1,high,admin,Alert expected
+Successful login after failures,R2,critical,admin,Alert expected
+Privileged account change,R3,high,admin,Alert expected
+Unusual event volume,R4,medium,admin,Alert expected
+Normal user activity,NONE,NONE,user1,No alert expected
