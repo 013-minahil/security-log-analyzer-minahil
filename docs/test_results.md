@@ -1,102 +1,142 @@
-\# Testing and Evaluation Results
+\# Testing and Evaluation Report
 
 
 
-\## 1. Testing Overview
+\## 1. Introduction
 
 
 
-The Security Log Analyzer was tested using synthetic security log records. Unit tests and an integration test were executed using Python's unittest framework.
+The Security Log Analyzer and Automated Alert System was tested to verify its ability to read CSV security logs, normalize records, detect suspicious activities, generate alerts, and save results.
 
 
 
-\## 2. Test Results
+\## 2. Test Environment
 
 
 
-A total of 13 automated tests were executed.
+\- Programming Language: Python
+
+\- Test Framework: Python unittest
+
+\- Input Format: CSV
+
+\- Sample Dataset: `data/sample\_logs.csv`
+
+\- Output File: `output/alerts.csv`
+
+\- External Dependencies: None (Python standard library)
 
 
 
-| Test Category | Tests Passed |
+\## 3. Automated Testing Results
+
+
+
+A total of 13 automated tests were executed successfully.
+
+
+
+| Component | Tests Passed |
 
 |---|---:|
 
-| Parser Tests | 4 |
+| Parser | 4 |
 
-| Normalizer Tests | 3 |
+| Normalizer | 3 |
 
-| Detection Rule Tests | 5 |
+| Detection Rules | 5 |
 
-| Integration Tests | 1 |
+| Integration | 1 |
 
-| Total | 13 |
-
-
-
-Overall result: 13 tests passed, 0 failed.
+| \*\*Total\*\* | \*\*13\*\* |
 
 
 
-\## 3. Detection Rule Testing
+Test execution command:
 
 
 
-The system includes four detection rules:
+`py -m unittest discover -s tests -v`
 
 
 
-\- R1: Repeated failed login attempts.
-
-\- R2: Successful login after repeated failures.
-
-\- R3: Privileged account changes.
-
-\- R4: Unusual event volume.
+Result: 13 tests passed successfully.
 
 
 
-Positive test cases verify that suspicious activity generates alerts. Negative test cases verify that normal activity does not generate an alert.
+\## 4. Detection Rule Testing
 
 
 
-\## 4. Parser Testing
+Four detection rules were tested:
 
 
 
-The parser was tested for:
+\- R1: Detects three or more failed login attempts by a user.
 
-\- Valid CSV input.
+\- R2: Detects a successful login after repeated failed attempts.
 
-\- Missing input file.
+\- R3: Detects privilege-change or account-change events.
+
+\- R4: Detects unusual event volume when a user has five or more events.
+
+
+
+All five detection-rule tests passed, including the normal-activity test.
+
+
+
+\## 5. Parser Testing
+
+
+
+Four parser tests were performed:
+
+
+
+\- Valid CSV file.
+
+\- Missing file.
 
 \- Empty CSV file.
 
-\- CSV containing headers but no records.
+\- CSV containing headers only.
 
 
 
-All four parser tests passed.
+All four tests passed.
 
 
 
-\## 5. Integration Testing
+\## 6. Normalizer Testing
 
 
 
-The integration test verified the complete processing pipeline:
+Three normalizer tests were performed:
 
 
 
-1\. Read security logs.
+\- Username lowercase conversion.
 
-2\. Normalize log records.
+\- Privileged value normalization.
 
-3\. Apply detection rules.
+\- Invalid record handling.
 
-4\. Generate alerts.
 
-5\. Save alerts to a CSV output file.
+
+All three tests passed.
+
+
+
+\## 7. Integration Testing
+
+
+
+One integration test verified the complete processing pipeline:
+
+
+
+CSV input → Parsing → Normalization → Detection → Alert storage.
 
 
 
@@ -104,49 +144,91 @@ The integration test passed successfully.
 
 
 
-\## 6. Sample Execution
+\## 8. Sample Execution Results
 
 
 
-The sample dataset contained six synthetic log records.
+The application was executed using:
 
 
 
-The application generated four alerts:
-
-\- R1: High severity.
-
-\- R2: Critical severity.
-
-\- R3: High severity.
-
-\- R4: Medium severity.
+`py main.py`
 
 
 
-The alerts were saved to output/alerts.csv.
+Observed results:
 
 
 
-\## 7. Evaluation Limitations
+\- Total logs read: 6
+
+\- Logs normalized successfully.
+
+\- Total alerts generated: 4
+
+\- Alerts saved to: `output/alerts.csv`
 
 
 
-The current evaluation uses a small synthetic dataset. It demonstrates the designed detection scenarios but does not establish real-world detection accuracy.
+The four generated alerts were R1, R2, R3, and R4.
 
 
 
-Precision, recall, F1-score and false-positive rate require a larger independently labelled dataset. These metrics are therefore not claimed as validated performance results.
+\## 9. Supporting Evidence Verification
 
 
 
-Processing time and detection performance should be evaluated further using larger datasets.
+The generated alert CSV was inspected after execution.
 
 
 
-\## 8. Conclusion
+Each alert contained:
 
 
 
-All 13 automated tests passed successfully. The application successfully processed the sample logs, generated alerts and saved the results. Further evaluation with larger and realistic datasets is recommended.
+\- Rule identifier.
+
+\- Severity.
+
+\- Username.
+
+\- Description.
+
+\- Supporting evidence.
+
+\- Alert-generation timestamp.
+
+
+
+The evidence field contained the relevant source log records used by the detection rules.
+
+
+
+\## 10. Limitations
+
+
+
+\- The sample dataset is small and synthetic.
+
+\- Detection thresholds are fixed in the source code.
+
+\- The system does not provide real-time monitoring.
+
+\- Detection is rule-based and does not use machine learning.
+
+\- Precision, recall, F1-score, and false-positive rate have not been established using an independently labelled evaluation dataset.
+
+\- Further testing with larger, independently labelled datasets is required.
+
+
+
+\## 11. Conclusion
+
+
+
+The application successfully processed the sample security logs, normalized records, detected four types of suspicious activities, generated alerts with supporting evidence, and saved the results in CSV format.
+
+
+
+All 13 automated tests passed. The results demonstrate that the implemented prototype performs its intended basic log-analysis and alert-generation functions.
 
